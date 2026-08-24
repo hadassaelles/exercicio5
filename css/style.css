@@ -1,0 +1,144 @@
+*{
+    /*espaçamento externo*/
+    margin:0;
+    padding: 0;
+    box-sizing: border-box; /*inclui o padding e o border na altura/largura */
+}
+
+/*seletor de tag body*/
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    /*confirgura altura de cada linha do texto, ou seja, espaco vertical entre linhas do texto*/
+    line-height: 1.6;
+    /*cor da fonte*/
+    color: #610116;
+    /*cor do fundo*/
+    background-color: snow;
+    /*espaçamento interno*/
+    padding: 20px;
+}
+/*main - conteúdo principal da página
+article - bloco para agrupar conteúdos do mesmo tema
+section - conteúdo que faz sentido ser lido sozinho*/
+.container{
+    /*largura do container*/
+    max-width: 100%;    
+    width: 100%;
+    background-color: snow;
+    /*o margin 0 representa nenhum espaçamento externo superior e inferior*/
+    /*o margin auto representa as margens esquerda e direita; o navegador automaticamente
+    distribui o espaço externo de forma igualitária entre as margens esquerda e direita, centralizando*/
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgb(167, 142, 142);
+}
+
+/*seletor de classe*/
+#main-header{
+    /*função linear-gradient inclui cores na vertical
+    uma cor vai se transformar em outra
+    135deg significa a direção do gradiene. Nesse caso cria uma diagonal
+    0deg - vai de baixo pra cima
+    180deg de cima pra baixo
+    270deg da direita pra esquerda
+    */
+    background: linear-gradient(135deg, #be0909 0%, #5609a3 100%);
+    color: rgb(255, 223, 223);
+    padding: 5%;
+    display: flex; /*Alinhar os elementos*/
+}
+
+.main-header h1{
+    font-size: xx-large; /*define o tamanho da fonte*/
+    font-weight: 900; /*Define a "espessura" do titulo*/
+    margin-bottom: 10px; /*cria um espaço entre o titulo e outros elementos abaixo*/
+}
+
+/*Seletor img*/
+.imagem{
+    border-radius: 15%; /*Arredonda os cantos da imagem*/
+    border: 5px solid #b30ea5; /*cria uma borda na imagem*/
+    width: 90%;
+    height: 90%;
+}
+
+address p{
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+article{
+    padding: 40px;
+}
+h2{
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    color: #970172;
+    text-align: center;
+    font-weight: bold;
+}
+
+/*Seletor filho
+Objetivo - Transformar cada item em um card numerado com circulo, com borda arredondada e sombra
+*/
+ol > li {
+    list-style: none;
+    /*A cada <li> cria o contador e incrementa o contador*/
+    counter-increment: section-counter;
+    margin-bottom: 30px;
+    padding: 25;
+    background-color: rgb(255, 238, 254);
+    border-radius: 8px;
+    border-left: 5px solid #970172;
+    position: relative;
+}
+
+/*seletor de evento :before 
+criar o elemento li antes do conteúdo do elemento li*/
+ol > li::before{
+    content: counter(section-counter);
+    /*significa que o circulo pode ser posicionado livremente*/
+    position: absolute;
+    left: -30px;
+    top: -10px;
+    width: 30px;
+    height: 30px;
+    background-color: #970172;
+    color: rgb(255, 223, 223);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+a{
+    color: #650a99;
+    text-decoration: none;
+    border-bottom: 1px dotted #970172;
+}
+
+a:hover{
+    color: rgb(255, 80, 147);
+    border-bottom: 1px solid #ec20b9;
+}
+
+.titulo_formacao{
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #970172;
+    /*transition - determina que as mudanças visuais aconteceram gradualmente em vez de instantaneo
+    all - significa que as propriedades serão animadas a mudança demora 0.3 segundos
+    ease define a velocidade da animação
+    */
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.titulo_formacao:hover{
+    color: #df123e;
+    /*Aumenta o tamanho do elemento 100% + 5% = 105%*/
+    transform: scale(1.02);
+
+}
